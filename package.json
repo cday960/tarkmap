@@ -7,16 +7,16 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "main": "desktop/main.js",
+  "main": "src/desktop/main.js",
   "engines": {
     "node": ">=22.12"
   },
   "scripts": {
     "start": "electron .",
-    "web": "node server.js",
+    "web": "node src/server/server.js",
     "test": "node --test",
-    "update-data": "node tools/update-data.js",
-    "dist": "npm test && node desktop/build.js"
+    "update-data": "node src/updater/update-data.js",
+    "dist": "npm test && node scripts/build.js"
   },
   "dependencies": {
     "leaflet": "^1.9.4"
@@ -29,23 +29,20 @@
     "appId": "io.github.cday960.tarkmap",
     "directories": {
       "output": "dist",
-      "buildResources": "desktop"
+      "buildResources": "assets"
     },
     "files": [
-      "desktop/main.js",
-      "public/**",
-      "tools/**",
-      "server.js",
-      "position.js",
+      "src/**",
       "package.json",
       "LICENSE"
     ],
     "win": {
       "target": "nsis",
-      "icon": "desktop/icon.png"
+      "icon": "assets/icon.png"
     },
     "nsis": {
-      "artifactName": "Tarkmap-Setup-${version}.${ext}"
+      "artifactName": "Tarkmap-Setup-${version}.${ext}",
+      "differentialPackage": false
     },
     "npmRebuild": false,
     "publish": null

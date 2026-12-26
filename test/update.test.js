@@ -3,8 +3,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { beforeEach, test } from 'node:test';
-import { parseWikiExtracts } from '../tools/sources.js';
-import { dataFiles, updateData } from '../tools/update-data.js';
+import { parseWikiExtracts } from '../src/updater/sources.js';
+import { dataFiles, updateData } from '../src/updater/update-data.js';
 
 const TABLE = `==Extractions==
 {| class="wikitable"
@@ -64,7 +64,7 @@ const extract = (name, x, faction = 'pmc') => ({ id: name, name, faction, positi
 
 beforeEach(() => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'tarkmap-'));
-  fs.mkdirSync(path.join(root, 'tools'));
+  fs.mkdirSync(path.join(root, 'src', 'updater'), { recursive: true });
   files = dataFiles(root);
   world = {
     api: {

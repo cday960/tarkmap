@@ -1,24 +1,20 @@
-# Dependencies and builds
-node_modules/
-dist/
-out/
+# Dependencies, builds and downloaded game data
+/node_modules/
+/dist/
+/data/
 
-# Downloaded game data, rebuilt every time the app starts
-data/
-
-# Personal: AI notes, editor settings, local config, logs
+# Local notes, settings and logs
 CLAUDE.md
 CLAUDE.local.md
 .claude/
 .vscode/
 .idea/
-.env
-.env.*
+.env*
 *.local
 *.log
 *.tmp
 
-# Keys and certificates, such as for signing a desktop build
+# Signing keys
 *.pem
 *.pfx
 *.p12
@@ -26,8 +22,7 @@ CLAUDE.local.md
 
 # Game screenshots
 *.png
-!docs/screenshot.png
-!desktop/icon.png
+!/assets/*.png
 Screenshots/
 
 # Windows and macOS

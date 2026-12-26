@@ -9,7 +9,7 @@ import { describeChanges, findMapProblems, findProblems } from './compare.js';
 import { EXTRACT_NOTES } from './extract-notes.js';
 import * as web from './sources.js';
 
-const ROOT = path.join(import.meta.dirname, '..');
+const ROOT = path.join(import.meta.dirname, '..', '..');
 const MAX_HISTORY = 30;
 
 const read = (file, fallback) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : fallback);
@@ -20,15 +20,15 @@ function write(file, data, indent) {
   fs.renameSync(`${file}.tmp`, file);
 }
 
-/** `dataDir` must be writable. The files in tools/ ship with the app. */
+/** `dataDir` must be writable. The files in src/updater/ ship with the app. */
 export const dataFiles = (root = ROOT, dataDir = path.join(root, 'data')) => ({
   maps: path.join(dataDir, 'maps.json'),
   markers: path.join(dataDir, 'markers.json'),
   updates: path.join(dataDir, 'updates.json'),
   wiki: path.join(dataDir, 'wiki-cache.json'),
   learnedNames: path.join(dataDir, 'extract-names.json'),
-  reviewed: path.join(root, 'tools', 'reviewed-wiki.json'),
-  names: path.join(root, 'tools', 'extract-names.json'),
+  reviewed: path.join(root, 'src', 'updater', 'reviewed-wiki.json'),
+  names: path.join(root, 'src', 'updater', 'extract-names.json'),
 });
 
 const readUpdates = (files = dataFiles()) => read(files.updates, { checkedAt: 0, warnings: [], history: [] });

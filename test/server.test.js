@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
-import { startServer } from '../server.js';
+import { startServer } from '../src/server/server.js';
 
 const NAME = '2026-01-01[12-00]_1.00, 2.00, 3.00_0.00000, 0.00000, 0.00000, 1.00000_12.00 (0).png';
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'tarkmap-'));
@@ -68,4 +68,15 @@ test('goes back to the usual folder', async () => {
   await post('/default-folder', { origin: url });
   await waitFor('status', (s) => s.watching && s.folder === usual && !s.custom);
   assert.deepEqual(saved, [chosen, null]);
+});
+
+test('serves the page and nothing else', async () => {
+  for (const [pathname, type] of [['/', 'text/html'], ['/app.js', 'text/javascript'], ['/leaflet.css', 'text/css']]) {
+    const res = await fetch(url + pathname);
+    assert.equal(res.status, 200);
+    assert.ok(res.headers.get('content-type').startsWith(type));
+  }
+  for (const pathname of ['/package.json', '/server.js', '/..%2fserver%2fserver.js']) {
+    assert.equal((await fetch(url + pathname)).status, 404);
+  }
 });

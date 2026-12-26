@@ -5,11 +5,13 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { parseScreenshotName } from './position.js';
-import { dataFiles, updateData } from './tools/update-data.js';
+import { dataFiles, updateData } from '../updater/update-data.js';
 
-const ROOT = import.meta.dirname;
+const ROOT = path.join(import.meta.dirname, '..', '..');
+const PAGE = path.join(ROOT, 'src', 'page');
 const { version } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const LEAFLET = path.join(ROOT, 'node_modules', 'leaflet', 'dist');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 
 export const screenshotFolder = (documents) => path.join(documents, 'Escape from Tarkov', 'Screenshots');
 
@@ -40,21 +42,16 @@ export function startServer({
   saveFolder = () => {},
   update = () => updateData({ files: data }),
 } = {}) {
+  // Only these can be requested: URL path to file.
   const files = {
-    '/': [path.join(ROOT, 'public', 'index.html'), 'text/html'],
-    '/app.js': [path.join(ROOT, 'public', 'app.js'), 'text/javascript'],
-    '/style.css': [path.join(ROOT, 'public', 'style.css'), 'text/css'],
-    '/markers.js': [path.join(ROOT, 'public', 'markers.js'), 'text/javascript'],
-    '/loot.js': [path.join(ROOT, 'public', 'loot.js'), 'text/javascript'],
-    '/dom.js': [path.join(ROOT, 'public', 'dom.js'), 'text/javascript'],
-    '/markers.json': [data.markers, 'application/json'],
-    '/maps.json': [data.maps, 'application/json'],
-    '/settings.js': [path.join(ROOT, 'public', 'settings.js'), 'text/javascript'],
-    '/updates.js': [path.join(ROOT, 'public', 'updates.js'), 'text/javascript'],
-    '/updates.json': [data.updates, 'application/json'],
-    '/leaflet.js': [path.join(LEAFLET, 'leaflet.js'), 'text/javascript'],
-    '/leaflet.css': [path.join(LEAFLET, 'leaflet.css'), 'text/css'],
+    '/': path.join(PAGE, 'index.html'),
+    '/leaflet.js': path.join(LEAFLET, 'leaflet.js'),
+    '/leaflet.css': path.join(LEAFLET, 'leaflet.css'),
+    '/maps.json': data.maps,
+    '/markers.json': data.markers,
+    '/updates.json': data.updates,
   };
+  for (const name of fs.readdirSync(PAGE)) files[`/${name}`] = path.join(PAGE, name);
 
   const clients = new Set();
   let candidates = savedFolder ? [savedFolder] : folders;
@@ -190,17 +187,17 @@ export function startServer({
       return;
     }
     // On the first ever run the data is still downloading.
-    if (!fs.existsSync(file[0])) await currentUpdate;
-    if (!fs.existsSync(file[0])) {
+    if (!fs.existsSync(file)) await currentUpdate;
+    if (!fs.existsSync(file)) {
       res.writeHead(503).end('Not downloaded yet');
       return;
     }
     res.writeHead(200, {
-      'Content-Type': `${file[1]}; charset=utf-8`,
+      'Content-Type': `${TYPES[path.extname(file)]}; charset=utf-8`,
       'Cache-Control': 'no-cache',
       'Content-Security-Policy': CSP,
     });
-    fs.createReadStream(file[0]).pipe(res);
+    fs.createReadStream(file).pipe(res);
   });
 
   function isOwnPage(headers) {

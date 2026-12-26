@@ -3,8 +3,8 @@ import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { app, BrowserWindow, dialog, Menu, net, protocol, screen, shell } from 'electron';
-import { defaultFolders, screenshotFolder, startServer } from '../server.js';
-import { dataFiles } from '../tools/update-data.js';
+import { defaultFolders, screenshotFolder, startServer } from '../server/server.js';
+import { dataFiles } from '../updater/update-data.js';
 
 // A fixed address of our own, because saved choices are tied to it and the server's port varies.
 const ORIGIN = 'tarkmap://app';

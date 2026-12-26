@@ -2,7 +2,7 @@
 
 A map and quest log for Escape from Tarkov. Take a screenshot in raid and it shows where you are, on your second monitor.
 
-![Tarkmap showing the player's position on Customs, with extracts, quests and safes](docs/screenshot.png)
+![Tarkmap showing the player's position on Customs, with extracts, quests and safes](assets/screenshot.png)
 
 Early version, feedback welcome.
 
@@ -36,7 +36,7 @@ Install [Node.js](https://nodejs.org) 22.12 or newer, download or clone this rep
 
 ## Good to know
 
-- The quest data is for PvE. For PvP, change `GAME_MODE` in `tools/sources.js`.
+- The quest data is for PvE. For PvP, change `GAME_MODE` in `src/updater/sources.js`.
 - A dashed extract with a "?" isn't on the wiki, so check your in-game list before relying on it.
 - Untick a quest or trader to hide its pins. Click a quest's name to highlight them.
 - The arrow button under + and - zooms in on you.
@@ -48,21 +48,20 @@ Install [Node.js](https://nodejs.org) 22.12 or newer, download or clone this rep
 | `npm start` | Runs the app |
 | `npm run web` | Runs it in a browser instead, at http://localhost:5173 |
 | `npm test` | Runs the tests |
-| `npm run dist` or `build.bat` | Runs the tests, then builds the installer and portable zip in `dist/` |
+| `npm run dist` or `scripts/build.bat` | Runs the tests, then builds the installer and portable zip in `dist/` |
 | `npm run update-data` | Refreshes the data by hand |
 
-| Path | What it does |
+| Folder | What's in it |
 |---|---|
-| `desktop/` | The Electron window and the build script |
-| `server.js` | Watches the screenshots folder and serves the page |
-| `position.js` | Reads the position from a screenshot's name |
-| `public/` | The page: map, pins, side panel, Updates and Settings |
-| `tools/` | Downloads, checks and converts the data |
-| `data/` | Downloaded data, created on first start |
+| `src/desktop/` | The Electron window |
+| `src/server/` | Watches the screenshots folder and serves the page |
+| `src/page/` | The page: map, pins, side panel, Updates and Settings |
+| `src/updater/` | Downloads, checks and converts the game data |
+| `data/` | The downloaded data, created on first start |
 
 An update is rejected if the new data looks broken, for example if a map loses over 40% of its quests. If the change is real, add `-- --force` to the update command.
 
-The short extract notes in `tools/extract-notes.js` are only used while the wiki text they were based on stays the same. After editing them, run the update with `-- --notes-reviewed`.
+The short extract notes in `src/updater/extract-notes.js` are only used while the wiki text they were based on stays the same. After editing them, run the update with `-- --notes-reviewed`.
 
 ## Credits
 

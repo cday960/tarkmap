@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { parseScreenshotName } from '../position.js';
+import { parseScreenshotName } from '../src/server/position.js';
 
 const at = (quaternion) => parseScreenshotName(`2026-06-29[21-03]_1.00, 2.00, 3.00_${quaternion}_17.46 (0).png`);
 

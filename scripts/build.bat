@@ -1,6 +1,6 @@
 @echo off
 rem Runs the tests, then builds the installer and the portable zip into dist\
-cd /d "%~dp0"
+cd /d "%~dp0.."
 call npm install
 if errorlevel 1 goto failed
 call npm run dist
