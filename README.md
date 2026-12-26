@@ -34,18 +34,13 @@ If your screenshots are somewhere unusual, run `node server.js "D:\path\to\Scree
 - `data/` holds the downloaded data. It's created on first start, so don't edit it
 - `tools/update-data.js` runs an update: `sources.js` downloads, `build-markers.js` converts, `compare.js` checks and lists changes
 
-## License and credits
+## Credits
 
-The code is under the [MIT License](LICENSE). That doesn't cover the material below, which belongs to others and has its own terms:
+- Maps and game data: [tarkov.dev](https://tarkov.dev) and its [SVG maps](https://github.com/the-hideout/tarkov-dev-svg-maps) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/))
+- Extract details: adapted from the [Escape from Tarkov Wiki](https://escapefromtarkov.fandom.com/) ([CC BY-NC-SA](https://www.fandom.com/licensing))
 
-| What | From | Terms |
-|---|---|---|
-| Drawn maps, loaded from tarkov.dev | [tarkov-dev-svg-maps](https://github.com/the-hideout/tarkov-dev-svg-maps) and the author credited on each map | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). No use in cheats, including in-game radars and overlays |
-| Satellite maps, loaded from tarkov.dev | [tarkov.dev](https://tarkov.dev) | No licence found |
-| Map scales, extract, quest and loot data, downloaded when the app starts | [tarkov.dev](https://github.com/the-hideout/tarkov-dev) and its [API](https://tarkov.dev/api) | Website code is MIT |
-| Extract requirements, including the copy in `tools/reviewed-wiki.json` | [Escape from Tarkov Wiki](https://escapefromtarkov.fandom.com/) contributors | [CC BY-NC-SA](https://www.fandom.com/licensing), shortened and reformatted |
-| Map display | [Leaflet](https://leafletjs.com), installed by npm | BSD 2-Clause |
+## License
 
-Because of the maps and wiki text, Tarkmap as a whole can't be used commercially.
+The code is [MIT](LICENSE). The maps and wiki text keep their own non-commercial licenses.
 
-Tarkmap is an unofficial fan project, not affiliated with or endorsed by Battlestate Games. Escape from Tarkov and its content belong to Battlestate Games.
+Unofficial fan project, not affiliated with Battlestate Games.
