@@ -1,4 +1,5 @@
 import { createMarkers } from '/markers.js';
+import { createSettings } from '/settings.js';
 import { createUpdates } from '/updates.js';
 
 const $ = (id) => document.getElementById(id);
@@ -324,6 +325,8 @@ const updates = createUpdates({
   },
 });
 
+const settings = createSettings();
+
 const events = new EventSource('/events');
 events.addEventListener('open', () => {
   connected = true;
@@ -335,6 +338,7 @@ events.addEventListener('error', () => {
 });
 events.addEventListener('status', (e) => {
   folderStatus = JSON.parse(e.data);
+  settings.onStatus(folderStatus);
   updateNotice();
 });
 events.addEventListener('update', (e) => updates.onStatus(JSON.parse(e.data)));

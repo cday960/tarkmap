@@ -68,11 +68,11 @@ small { color: var(--muted); font-size: 13px; }
 .quest-row button[aria-pressed=true] { color: var(--quest); text-decoration: underline; }
 #updates-check:disabled { opacity: .5; cursor: default; }
 .attention { border-color: var(--me); color: var(--me); }
-#updates { width: min(620px, 92vw); max-height: 82vh; padding: 0 18px 18px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
-#updates::backdrop { background: rgb(0 0 0 / .55); }
-#updates header { position: sticky; top: 0; justify-content: space-between; padding: 14px 0; }
-#updates h1 { margin: 0; font-size: 18px; }
-#updates h2 { margin: 20px 0 6px; font-size: 14px; color: var(--muted); }
+dialog { width: min(620px, 92vw); max-height: 82vh; padding: 0 18px 18px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+dialog::backdrop { background: rgb(0 0 0 / .55); }
+dialog header { position: sticky; top: 0; justify-content: space-between; padding: 14px 0; }
+dialog h1 { margin: 0; font-size: 18px; }
+dialog h2 { margin: 20px 0 6px; font-size: 14px; color: var(--muted); }
 #updates summary { cursor: pointer; padding: 3px 0; }
 #updates ul { margin: 2px 0 8px; padding-left: 20px; font-size: 14px; }
 #updates-warnings { color: #ffe9c9; }
@@ -93,3 +93,8 @@ small { color: var(--muted); font-size: 13px; }
 .find-me svg { width: 18px; height: 18px; fill: #14171a; }
 .find-me:disabled { cursor: default; }
 .find-me:disabled svg { opacity: .3; }
+#settings h2 { margin-top: 0; }
+#settings p { margin: 0 0 10px; font-size: 14px; }
+#settings-folder { overflow-wrap: anywhere; }
+#settings-status, #settings-version { color: var(--muted); }
+#settings-version { margin-top: 20px; font-size: 13px; }

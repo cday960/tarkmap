@@ -16,7 +16,7 @@
     "web": "node server.js",
     "test": "node --test",
     "update-data": "node tools/update-data.js",
-    "dist": "electron-builder --win"
+    "dist": "npm test && electron-builder --win"
   },
   "dependencies": {
     "leaflet": "^1.9.4"
@@ -41,11 +41,17 @@
       "LICENSE"
     ],
     "win": {
-      "target": "nsis",
+      "target": [
+        "nsis",
+        "portable"
+      ],
       "icon": "desktop/icon.png"
     },
     "nsis": {
       "artifactName": "Tarkmap-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Tarkmap-Portable-${version}.${ext}"
     },
     "npmRebuild": false,
     "publish": null

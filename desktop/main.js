@@ -12,6 +12,19 @@ protocol.registerSchemesAsPrivileged([
   { scheme: 'tarkmap', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } },
 ]);
 
+// The portable version keeps everything in a folder beside its .exe, unless it can't write there.
+const portableDir = process.env.PORTABLE_EXECUTABLE_DIR;
+if (portableDir) {
+  try {
+    const folder = path.join(portableDir, 'Tarkmap-data');
+    fs.mkdirSync(folder, { recursive: true });
+    fs.accessSync(folder, fs.constants.W_OK);
+    app.setPath('userData', folder);
+  } catch {
+    // Keep the normal AppData folder.
+  }
+}
+
 const settingsFile = path.join(app.getPath('userData'), 'settings.json');
 let settings = {};
 try {
@@ -46,14 +59,13 @@ function startingBounds() {
   };
 }
 
-async function chooseFolder() {
+async function chooseFolder(current) {
   const { filePaths } = await dialog.showOpenDialog(window, {
     title: 'Choose your Tarkov screenshots folder',
+    defaultPath: current,
     properties: ['openDirectory'],
   });
-  if (!filePaths[0]) return null;
-  saveSettings({ folder: filePaths[0] });
-  return filePaths[0];
+  return filePaths[0] ?? null;
 }
 
 function openWindow() {
@@ -88,11 +100,13 @@ function openWindow() {
 async function start() {
   const key = randomUUID();
   const server = await startServer({
-    folders: [settings.folder, screenshotFolder(app.getPath('documents')), ...defaultFolders()].filter(Boolean),
+    folders: [screenshotFolder(app.getPath('documents')), ...defaultFolders()],
+    savedFolder: settings.folder,
     // An installed app can't write to its own folder. From source, share data/ with the npm scripts.
     data: app.isPackaged ? dataFiles(undefined, path.join(app.getPath('userData'), 'data')) : dataFiles(),
     key,
     chooseFolder,
+    saveFolder: (folder) => saveSettings({ folder }),
   });
   protocol.handle('tarkmap', (request) => {
     const { pathname } = new URL(request.url);

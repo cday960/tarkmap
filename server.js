@@ -8,6 +8,7 @@ import { parseScreenshotName } from './position.js';
 import { dataFiles, updateData } from './tools/update-data.js';
 
 const ROOT = import.meta.dirname;
+const { version } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const LEAFLET = path.join(ROOT, 'node_modules', 'leaflet', 'dist');
 
 export const screenshotFolder = (documents) => path.join(documents, 'Escape from Tarkov', 'Screenshots');
@@ -24,15 +25,19 @@ const CSP = [
 
 /**
  * Resolves to { port, close }. Port 0 picks a free one.
- * `folders` are tried in order. `chooseFolder` asks the player for one and returns its path or null.
+ * `folders` are the usual places, tried in order. `savedFolder` is the player's own choice and replaces them.
+ * `chooseFolder(current)` asks the player for one and returns its path or null.
+ * `saveFolder` stores the choice, or null for going back to the usual places.
  * Requests carrying `key` as x-tarkmap-key are trusted; it's how the desktop app forwards its page's requests.
  */
 export function startServer({
   port = 0,
   folders = defaultFolders(),
   data = dataFiles(),
+  savedFolder = null,
   key = null,
   chooseFolder = null,
+  saveFolder = () => {},
   update = () => updateData({ files: data }),
 } = {}) {
   const files = {
@@ -44,6 +49,7 @@ export function startServer({
     '/dom.js': [path.join(ROOT, 'public', 'dom.js'), 'text/javascript'],
     '/markers.json': [data.markers, 'application/json'],
     '/maps.json': [data.maps, 'application/json'],
+    '/settings.js': [path.join(ROOT, 'public', 'settings.js'), 'text/javascript'],
     '/updates.js': [path.join(ROOT, 'public', 'updates.js'), 'text/javascript'],
     '/updates.json': [data.updates, 'application/json'],
     '/leaflet.js': [path.join(LEAFLET, 'leaflet.js'), 'text/javascript'],
@@ -51,8 +57,15 @@ export function startServer({
   };
 
   const clients = new Set();
-  let candidates = folders;
-  let status = { watching: false, folder: candidates[0], canChoose: Boolean(chooseFolder) };
+  let candidates = savedFolder ? [savedFolder] : folders;
+  let status = {
+    watching: false,
+    folder: candidates[0],
+    custom: Boolean(savedFolder),
+    screenshots: 0, // how many were there when watching started
+    canChoose: Boolean(chooseFolder),
+    version,
+  };
   let lastPosition = null;
 
   function send(res, event, data) {
@@ -65,7 +78,7 @@ export function startServer({
 
   function setStatus(change) {
     const next = { ...status, ...change };
-    if (next.watching === status.watching && next.folder === status.folder) return;
+    if (['watching', 'folder', 'custom'].every((name) => next[name] === status[name])) return;
     status = next;
     console.log(next.watching ? `Watching ${next.folder}` : `Waiting for ${next.folder}`);
     broadcast('status', status);
@@ -92,7 +105,7 @@ export function startServer({
       broadcast('position', lastPosition);
     });
     watcher.on('error', stopWatching);
-    setStatus({ watching: true, folder });
+    setStatus({ watching: true, folder, screenshots: [...seen].filter(parseScreenshotName).length });
   }
 
   function stopWatching() {
@@ -106,12 +119,18 @@ export function startServer({
     if (!watcher) startWatching();
   }, 3000);
 
-  async function changeFolder() {
-    const folder = await chooseFolder();
-    if (!folder) return;
+  /** null goes back to the usual places. */
+  function useFolder(folder) {
+    saveFolder(folder);
     stopWatching();
-    candidates = [folder];
+    candidates = folder ? [folder] : folders;
+    setStatus({ watching: false, folder: candidates[0], custom: Boolean(folder) });
     startWatching();
+  }
+
+  async function changeFolder() {
+    const folder = await chooseFolder(status.folder);
+    if (folder) useFolder(folder);
   }
 
   /* ---------- Data updates ---------- */
@@ -153,7 +172,10 @@ export function startServer({
       return;
     }
 
-    const action = { '/update': runUpdate, '/choose-folder': chooseFolder && changeFolder }[pathname];
+    const action = {
+      '/update': runUpdate,
+      ...(chooseFolder && { '/choose-folder': changeFolder, '/default-folder': () => useFolder(null) }),
+    }[pathname];
     if (action) {
       // Stops other websites from triggering these through your browser.
       const allowed = req.method === 'POST' && isOwnPage(req.headers);

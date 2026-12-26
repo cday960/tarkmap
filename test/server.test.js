@@ -8,15 +8,19 @@ import { startServer } from '../server.js';
 const NAME = '2026-01-01[12-00]_1.00, 2.00, 3.00_0.00000, 0.00000, 0.00000, 1.00000_12.00 (0).png';
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'tarkmap-'));
 const chosen = temp();
+const usual = temp();
+const saved = [];
 let updates = 0;
 let server;
 let url;
 
 before(async () => {
   server = await startServer({
-    folders: [path.join(chosen, 'missing')],
+    folders: [usual],
+    savedFolder: path.join(chosen, 'missing'),
     key: 'secret',
     chooseFolder: async () => chosen,
+    saveFolder: (folder) => saved.push(folder),
     update: async () => {
       updates++;
       return { changes: [], warnings: [] };
@@ -50,10 +54,18 @@ test('only accepts actions from its own page', async () => {
 });
 
 test('watches a folder picked by the player and reports new screenshots', async () => {
-  assert.equal((await waitFor('status', () => true)).watching, false);
+  // A missing folder of the player's own isn't silently swapped for the usual one.
+  const { watching, custom } = await waitFor('status', () => true);
+  assert.deepEqual({ watching, custom }, { watching: false, custom: true });
   await post('/choose-folder', { origin: url });
   await waitFor('status', (s) => s.watching && s.folder === chosen);
   fs.writeFileSync(path.join(chosen, NAME), '');
   const { x, y, z, yaw } = await waitFor('position', () => true);
   assert.deepEqual({ x, y, z, yaw }, { x: 1, y: 2, z: 3, yaw: 0 });
+});
+
+test('goes back to the usual folder', async () => {
+  await post('/default-folder', { origin: url });
+  await waitFor('status', (s) => s.watching && s.folder === usual && !s.custom);
+  assert.deepEqual(saved, [chosen, null]);
 });

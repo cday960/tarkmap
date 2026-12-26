@@ -21,6 +21,7 @@
     <label><input type="checkbox" id="follow"> Follow me</label>
     <output id="readout"></output>
     <button type="button" id="updates-open">Updates</button>
+    <button type="button" id="settings-open">Settings</button>
   </header>
   <div id="notice-bar">
     <p id="notice" role="status">Loading map data. The first time takes a few seconds…</p>
@@ -73,6 +74,20 @@
     <button type="button" id="updates-check">Check now</button>
     <ul id="updates-warnings"></ul>
     <div id="updates-history"></div>
+  </dialog>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <header>
+      <h1 id="settings-title">Settings</h1>
+      <button type="button" id="settings-close">Close</button>
+    </header>
+    <h2>Screenshots folder</h2>
+    <p id="settings-folder"></p>
+    <p id="settings-status" role="status"></p>
+    <div class="buttons">
+      <button type="button" id="settings-choose">Change folder</button>
+      <button type="button" id="settings-default">Use the default</button>
+    </div>
+    <footer id="settings-version"></footer>
   </dialog>
   <script src="/leaflet.js"></script>
   <script type="module" src="/app.js"></script>
