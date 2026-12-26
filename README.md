@@ -20,8 +20,8 @@ Tarkmap only reads the names of your screenshot files, because Tarkov puts your 
 
 You need Windows and an internet connection. Download one of these from [Releases](https://github.com/cday960/tarkmap/releases):
 
-- **Tarkmap-Setup** installs it like a normal app and starts fastest.
-- **Tarkmap-Portable** runs without installing. It takes a few seconds to open, and keeps its settings in a `Tarkmap-data` folder beside it.
+- **Tarkmap-Setup** installs it like a normal app.
+- **Tarkmap-Portable** runs without installing. Unzip it anywhere and open `Tarkmap.exe`. Everything stays in that folder, including your settings.
 
 Windows may warn about an unknown publisher, because the app isn't code signed.
 
@@ -48,12 +48,12 @@ Install [Node.js](https://nodejs.org) 22.12 or newer, download or clone this rep
 | `npm start` | Runs the app |
 | `npm run web` | Runs it in a browser instead, at http://localhost:5173 |
 | `npm test` | Runs the tests |
-| `npm run dist` or `build.bat` | Runs the tests, then builds the installer and portable version in `dist/` |
+| `npm run dist` or `build.bat` | Runs the tests, then builds the installer and portable zip in `dist/` |
 | `npm run update-data` | Refreshes the data by hand |
 
 | Path | What it does |
 |---|---|
-| `desktop/` | The Electron window |
+| `desktop/` | The Electron window and the build script |
 | `server.js` | Watches the screenshots folder and serves the page |
 | `position.js` | Reads the position from a screenshot's name |
 | `public/` | The page: map, pins, side panel, Updates and Settings |

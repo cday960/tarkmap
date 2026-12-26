@@ -12,11 +12,11 @@ protocol.registerSchemesAsPrivileged([
   { scheme: 'tarkmap', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } },
 ]);
 
-// The portable version keeps everything in a folder beside its .exe, unless it can't write there.
-const portableDir = process.env.PORTABLE_EXECUTABLE_DIR;
-if (portableDir) {
+// The portable version keeps everything in its own folder, unless it can't write there.
+const appFolder = path.dirname(process.execPath);
+if (app.isPackaged && fs.existsSync(path.join(appFolder, 'portable.txt'))) {
   try {
-    const folder = path.join(portableDir, 'Tarkmap-data');
+    const folder = path.join(appFolder, 'data');
     fs.mkdirSync(folder, { recursive: true });
     fs.accessSync(folder, fs.constants.W_OK);
     app.setPath('userData', folder);
