@@ -69,16 +69,17 @@ function mapQuests(map, variants, tasks, text, traders) {
 }
 
 // Some maps list extracts copied from another map, at that other map's coordinates.
-function belongsElsewhere(extract, map, { mapData, mapText }, wiki) {
+function belongsElsewhere(extract, map, { mapData }, wikiNameOf) {
   return Object.values(mapData.maps).some(
     (other) =>
       other !== map &&
-      wiki[other.normalizedName]?.[mapText[extract.name]] &&
-      other.extracts.some((e) => e.name === extract.name && near(e.position, extract.position)),
+      other.extracts.some(
+        (e) => e.name === extract.name && near(e.position, extract.position) && wikiNameOf(other.normalizedName, e),
+      ),
   );
 }
 
-function mapExtracts(map, sources, wiki, noteFor) {
+function mapExtracts(map, sources, wiki, noteFor, wikiNameOf) {
   const key = map.normalizedName;
   const listed = wiki[key] ?? {};
   const merged = [];
@@ -86,21 +87,25 @@ function mapExtracts(map, sources, wiki, noteFor) {
     const name = sources.mapText[extract.name] ?? extract.name;
     const factions = extract.faction === 'shared' ? ['pmc', 'scav'] : [extract.faction];
     const position = point(extract.position);
-    if (!listed[name] && belongsElsewhere(extract, map, sources, wiki)) continue;
-    const twin = merged.find((e) => e.name === name && near(e.position, position));
-    if (twin) twin.factions = [...new Set([...twin.factions, ...factions])].sort();
-    else merged.push({ name, factions, position, outline: outline(extract) });
+    const wikiName = wikiNameOf(key, extract);
+    if (!wikiName && belongsElsewhere(extract, map, sources, wikiNameOf)) continue;
+    const twin = merged.find((e) => (e.wikiName ?? e.name) === (wikiName ?? name) && near(e.position, position));
+    if (twin) {
+      twin.factions = [...new Set([...twin.factions, ...factions])].sort();
+      // PMCs and Scavs can see different names for the same exit.
+      if (!twin.name.split(' / ').includes(name)) twin.name += ` / ${name}`;
+    } else merged.push({ name, wikiName, factions, position, outline: outline(extract) });
   }
   for (const extract of merged) {
-    const entry = listed[extract.name];
+    const entry = listed[extract.wikiName];
     if (!entry) extract.unconfirmed = true;
     if (entry?.factions) extract.factions = entry.factions;
-    const note = entry && noteFor(key, extract.name);
+    const note = entry && noteFor(key, extract.wikiName);
     if (note) extract.note = note;
   }
   // Real extracts the API has no position for. The panel lists them without a pin.
   const unplaced = Object.keys(listed)
-    .filter((name) => !merged.some((e) => e.name === name))
+    .filter((name) => !merged.some((e) => e.wikiName === name))
     .map((name) => ({ name, note: noteFor(key, name) }));
   return { extracts: merged, unplaced };
 }
@@ -134,8 +139,11 @@ function mapLoot(map, { mapData, mapText, itemText }) {
   return { containers, locks };
 }
 
-/** `wiki` is { mapKey: { extractName: { factions, text } } }; noteFor(mapKey, name) returns the text to show. */
-export function buildMarkers(maps, sources, wiki, noteFor) {
+/**
+ * `wiki` is { mapKey: { extractName: { factions, text } } }; noteFor(mapKey, wikiName) returns the text to show.
+ * wikiNameOf(mapKey, apiExtract) returns its name on the wiki, which can lag behind the game's, or undefined.
+ */
+export function buildMarkers(maps, sources, wiki, noteFor, wikiNameOf) {
   const find = (name) => Object.values(sources.mapData.maps).find((m) => m.normalizedName === name);
   const result = {};
   for (const { key } of maps) {
@@ -149,7 +157,7 @@ export function buildMarkers(maps, sources, wiki, noteFor) {
       return variant ? [{ id: variant.id, label }] : [];
     });
     result[key] = {
-      ...mapExtracts(map, sources, wiki, noteFor),
+      ...mapExtracts(map, sources, wiki, noteFor, wikiNameOf),
       ...mapLoot(map, sources),
       quests: mapQuests(map, variants, sources.taskData.tasks, sources.taskText, sources.traders),
     };

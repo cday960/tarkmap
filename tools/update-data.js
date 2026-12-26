@@ -25,7 +25,9 @@ export const dataFiles = (root = ROOT) => ({
   markers: path.join(root, 'data', 'markers.json'),
   updates: path.join(root, 'data', 'updates.json'),
   wiki: path.join(root, 'data', 'wiki-cache.json'),
+  learnedNames: path.join(root, 'data', 'extract-names.json'),
   reviewed: path.join(root, 'tools', 'reviewed-wiki.json'),
+  names: path.join(root, 'tools', 'extract-names.json'),
 });
 
 const readUpdates = (files = dataFiles()) => read(files.updates, { checkedAt: 0, warnings: [], history: [] });
@@ -74,7 +76,16 @@ export async function updateData({ force = false, notesReviewed = false, files =
     if (note) outdated.push(`${key}: ${name}`);
     return text || undefined;
   };
-  const markers = buildMarkers(maps, api, wiki, noteFor);
+  // Extracts keep their ID when they're renamed, so remember which wiki entry each ID goes with.
+  const names = {};
+  for (const { key } of maps) names[key] = { ...read(files.names, {})[key], ...read(files.learnedNames, {})[key] };
+  const wikiNameOf = (key, extract) => {
+    const name = api.mapText[extract.name] ?? extract.name;
+    if (wiki[key]?.[name]) names[key][extract.id] = name;
+    const known = names[key]?.[extract.id];
+    return wiki[key]?.[known] ? known : undefined;
+  };
+  const markers = buildMarkers(maps, api, wiki, noteFor, wikiNameOf);
   if (outdated.length) warnings.push(`The wiki changed, so these show its text instead of our notes: ${outdated.join(', ')}`);
 
   const problems = findProblems(oldMarkers, markers);
@@ -89,7 +100,11 @@ export async function updateData({ force = false, notesReviewed = false, files =
   write(files.maps, maps);
   write(files.markers, markers);
   write(files.wiki, wiki, 1);
-  if (notesReviewed || !fs.existsSync(files.reviewed)) write(files.reviewed, wiki, 1);
+  write(files.learnedNames, names, 1);
+  if (notesReviewed || !fs.existsSync(files.reviewed)) {
+    write(files.reviewed, wiki, 1);
+    write(files.names, names, 1);
+  }
   write(files.updates, { checkedAt: now, warnings, history: history.slice(0, MAX_HISTORY) });
   return { changes, warnings };
 }

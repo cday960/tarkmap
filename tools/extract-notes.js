@@ -3,7 +3,7 @@
 // (see reviewed-wiki.json). After editing notes, run: npm run update-data -- --notes-reviewed
 const FLARE = 'Fire a green flare high into the sky from the signal area.';
 const FLARES_LIT = 'Open only when green flares are lit.';
-const CAR = 'Costs a fee per player (roubles, or euros in PvP Season), 4 players at most. Leaves once.';
+const CAR = 'Costs roubles per player (Scav karma changes the price), 4 players at most. Leaves once.';
 const CLIMB = 'Needs a Red Rebel ice pick and paracord, and no armor vest.';
 const NO_BACKPACK = "You can't be wearing a backpack.";
 const codeWord = (word) => `Needs the note with code word ${word}.`;
@@ -44,7 +44,7 @@ export const EXTRACT_NOTES = {
     'Armored Train': 'Arrives with 20 to 15 minutes left in the raid and stays for 7 minutes.',
     'Mountain Pass': CLIMB,
     'Passage by the Lake': 'Needs the Lighthouse minefield map.',
-    'Road to Military Base V-Ex': `Not always there. ${CAR.replace('4 players', '5 players')}`,
+    'Road to Reserve V-Ex': `Not always there. ${CAR}`,
     'Side Tunnel (Co-Op)': `${COOP} In the room on the left after you enter the tunnel.`,
   },
   reserve: {

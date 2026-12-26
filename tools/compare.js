@@ -10,18 +10,19 @@ const samePlaces = (a, b) =>
 
 function extractChanges(before, after) {
   const all = (data) => [...data.extracts, ...data.unplaced.map((e) => ({ ...e, unplaced: true }))];
-  const byName = (data) => Map.groupBy(all(data), (e) => e.name);
+  const byName = (data) => Map.groupBy(all(data), (e) => e.wikiName ?? e.name);
   const [old, now] = [byName(before), byName(after)];
   const lines = [];
-  for (const name of now.keys()) if (!old.has(name)) lines.push(`New extract: ${name}`);
+  for (const name of now.keys()) if (!old.has(name)) lines.push(`New extract: ${now.get(name)[0].name}`);
   for (const [name, was] of old) {
     const is = now.get(name);
     if (!is) {
       lines.push(`Extract removed: ${name}`);
       continue;
     }
-    const say = (text) => lines.push(`${name}: ${text}`);
     const [a, b] = [was[0], is[0]];
+    const say = (text) => lines.push(`${b.name}: ${text}`);
+    if (a.name !== b.name) lines.push(`Extract renamed: ${a.name} is now ${b.name}`);
     if (a.unplaced !== b.unplaced) say(b.unplaced ? 'position no longer known' : 'now has a pin');
     else if (!a.unplaced) {
       if (!samePlaces(was.map((e) => e.position), is.map((e) => e.position))) say('moved');
@@ -103,7 +104,7 @@ export function findProblems(oldMarkers, newMarkers) {
     }
     for (const kind of ['extracts', 'quests']) {
       // Compares names rather than counts, which also catches missing English text.
-      const names = new Set(now[kind].map((item) => item.name));
+      const names = new Set(now[kind].flatMap((item) => [item.name, item.wikiName]));
       const had = old[kind].length;
       const kept = old[kind].filter((item) => names.has(item.name)).length;
       if ((had && !now[kind].length) || (had >= MIN_COUNT && kept < had * MIN_KEPT)) problems.push(`${key} kept only ${kept} of ${had} ${kind}`);

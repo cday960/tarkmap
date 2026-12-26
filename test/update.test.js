@@ -60,7 +60,7 @@ const task = (id, x) => ({
   objectives: [{ description: `${id} step`, type: 'visit', maps: ['w'], zones: [spot(x)] }],
 });
 const box = (x) => ({ lootContainer: 's', position: { x, y: 0, z: 0 } });
-const extract = (name, x, faction = 'pmc') => ({ name, faction, position: { x, y: 0, z: 0 } });
+const extract = (name, x, faction = 'pmc') => ({ id: name, name, faction, position: { x, y: 0, z: 0 } });
 
 beforeEach(() => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'tarkmap-'));
@@ -101,6 +101,20 @@ test('reports what a patch changed, then nothing the next time', async () => {
   ]);
   assert.deepEqual(linesOf(await update()), []);
   assert.equal(JSON.parse(fs.readFileSync(files.updates)).history.length, 1);
+});
+
+test('recognises a renamed extract while the wiki still has its old name', async () => {
+  await update();
+  world.api.mapText['ZB-014'] = 'UN Bunker';
+  assert.deepEqual(linesOf(await update()), ['Extract renamed: ZB-014 is now UN Bunker']);
+  const [extract] = markers().extracts;
+  assert.equal(extract.unconfirmed, undefined);
+  assert.match(extract.note, /ZB-014 key/);
+  world.wiki['UN Bunker'] = world.wiki['ZB-014'];
+  delete world.wiki['ZB-014'];
+  await update();
+  assert.equal(markers().extracts[0].unconfirmed, undefined);
+  assert.deepEqual(markers().unplaced, []);
 });
 
 test('reports loot and locked door changes', async () => {
