@@ -26,6 +26,7 @@ CLAUDE.local.md
 
 # Game screenshots
 *.png
+!docs/screenshot.png
 Screenshots/
 
 # Windows and macOS
