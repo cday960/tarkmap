@@ -1,0 +1,744 @@
+{
+ "streets-of-tarkov": {
+  "Cardinal Apartment Complex Parking": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Collapsed Crane": {
+   "factions": [
+    "pmc"
+   ],
+   "text": ""
+  },
+  "Courtyard": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Green flare = Open"
+  },
+  "Crash Site": {
+   "factions": [
+    "pmc"
+   ],
+   "text": ""
+  },
+  "Damaged House": {
+   "factions": [
+    "pmc"
+   ],
+   "text": ""
+  },
+  "Entrance to Catacombs": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Expo Checkpoint": {
+   "factions": [
+    "pmc"
+   ],
+   "text": ""
+  },
+  "Klimov Shopping Mall Exfil": {
+   "factions": [
+    "scav"
+   ],
+   "text": "On the 1st floor of the eastern staircase in the Klimov shopping mall."
+  },
+  "Klimov Street (Flare)": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Shoot a green flare into the sky while inside the signal flare area. If the flare doesn't reach a certain height, the extraction won't open. Flares: Handheld RSP-30 green flare Signal pistol fired 26x75mm green flare Only one person amongst a lobby-made group needs to shoot a flare to open the extraction for all members of the group. Upon entering the signal flare area, a notification will pop up in the bottom right corner of the screen: If the flare was fired correctly, a new notification pops up: Signal flare area and extract zone map"
+  },
+  "Near Kamchatskaya Arch": {
+   "factions": [
+    "scav"
+   ],
+   "text": "In the courtyard of the museum building."
+  },
+  "Pinewood Basement (Co-Op)": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Scav + PMC It the northeastern staircase of the Pinewood hotel."
+  },
+  "Primorsky Ave Taxi V-Ex": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Euros per player Maximum of 4 players There are border snipers beyond the vehicle."
+  },
+  "Sewer Manhole": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Sewer River": {
+   "factions": [
+    "pmc"
+   ],
+   "text": ""
+  },
+  "Smugglers' Basement": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Note with code word Onyx Note with code word Onyx"
+  },
+  "Stylobate Building Elevator": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Behind the bar on the 3rd floor of the Beluga restaurant."
+  },
+  "Ventilation Shaft": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  }
+ },
+ "the-labyrinth": {
+  "Ariadne's Path": {
+   "text": "Ariadne symbol key Ariadne symbol key"
+  },
+  "The Way Up": {
+   "text": "Only available 15 min after raid start. When the extraction becomes available, a door opening sound can be heard."
+  }
+ },
+ "customs": {
+  "Administration Gate": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Boiler Room Basement (Co-op)": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Scav + PMC In the basement of the boiler building with the 2 chimneys in the construction area."
+  },
+  "Crossroads": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": ""
+  },
+  "Dorms V-Ex": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Euros per player Maximum of 4 players"
+  },
+  "Gate Near Medblock": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Old Gas Station": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Green flares = Open for PMCs In the basement."
+  },
+  "Railroad Passage (Flare)": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Shoot a green flare into the sky while inside the signal flare area. If the flare doesn't reach a certain height, the extraction won't open. Flares: Handheld RSP-30 green flare Signal pistol fired 26x75mm green flare Only one person amongst a lobby-made group needs to shoot a flare to open the extraction for all members of the group. Upon entering the signal flare area, a notification will pop up in the bottom right corner of the screen: If the flare was fired correctly, a new notification pops up: Signal flare area and extract zone map"
+  },
+  "Railroad to Port": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Railroad to Reserve": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": ""
+  },
+  "Railroad to Tarkov": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Reserve Checkpoint": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Smugglers' Boat": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Note with code word Voron Note with code word Voron"
+  },
+  "Smugglers' Bunker (ZB-1012)": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Note with code word Voron Note with code word Voron"
+  },
+  "Trailer Park": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "In the trees."
+  },
+  "ZB-1011": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": ""
+  },
+  "ZB-1013": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Activate lever in warehouse #4 at the crane yard. + ZB-1013 key Used to open the door to the extraction In the basement of the Scav base."
+  }
+ },
+ "reserve": {
+  "Armored Train": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Arrives between 16 and 12 minutes left in the raid. Honks twice on arrival. Stays for 7 min. Honks once 1 min before departure. Honks twice on closing doors. Scav Raiders may spawn at the train yard around the time of arrival."
+  },
+  "Bunker Hermetic Door": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Activate the lever in the shack west of the white pawn barracks. The activation lasts for 4 minutes and a siren wails for the duration. Activating the lever has a chance to make some Scav Raiders spawn at the train yard."
+  },
+  "Checkpoint Fence": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Cliff Descent": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Red Rebel ice pick Paracord No armor vest equipped"
+  },
+  "D-2": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "1.Turn on power with a lever in the underground bunker system 2.Press the button on the wall next to the sliding door Activating the lever has the chance to make some Scav Raiders spawn in the command part of the bunker."
+  },
+  "Depot Hermetic Door": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Exit to Woods": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Minefield map (Reserve) Minefield map (Reserve)"
+  },
+  "Heating Pipe": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Hole in the Wall by the Mountains": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Scav Lands (Co-Op)": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Scav + PMC"
+  },
+  "Sewer Manhole": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "No backpack equipped"
+  }
+ },
+ "terminal": {
+  "Zubr Boat": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "The available boat seats depend on the number of players that entered the raid: 3 seats with 1-3 players 3 to 4 seats with 4 players 4 to 5 seats with 5 players Players who brought in the Secure container Alpha-1 with TerraGroup evidence must have it on them. Upon arriving at the pier, the 3 minute extraction timer begins."
+  }
+ },
+ "ground-zero": {
+  "Emercom Checkpoint": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": ""
+  },
+  "Mira Ave (Flare)": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Shoot a green flare into the sky while inside the signal flare area. If the flare doesn't reach a certain height, the extraction won't open. Flares: Handheld RSP-30 green flare Signal pistol fired 26x75mm green flare The Scav body leaned against the yellow bus at the extraction spawns one flare every raid. Only one person amongst a lobby-made group needs to shoot a flare to open the extraction for all members of the group. Upon entering the signal flare area, a notification will pop up in the bottom right corner of the screen: If the flare was fired correctly, a new notification pops up: Signal flare area and extract zone map"
+  },
+  "Nakatani Basement Stairs": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "In the basement of the Nakatani building."
+  },
+  "Police Cordon V-Ex": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Euros per player Maximum of 4 players There are border snipers beyond the vehicle."
+  },
+  "Scav Checkpoint (Co-op)": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Scav + PMC"
+  },
+  "Tartowers Sales Office": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Note with code word Adaptation Note with code word Adaptation"
+  }
+ },
+ "the-lab": {
+  "Cargo Elevator": {
+   "text": "Restore power in the basement, room G1. Second floor, opposite of room G21."
+  },
+  "Hangar Gate": {
+   "text": "Open the gate in cabin B24, on the second floor of the hangar. Sector B11."
+  },
+  "Main Elevator": {
+   "text": "Restore power in the basement, opposite of room R4. In the basement, in the corridor between the rooms R6 and R8."
+  },
+  "Medical Block Elevator": {
+   "text": "Restore power in the basement, room G6. In the basement between the rooms G3 and G4."
+  },
+  "Parking Gate": {
+   "text": "Open the gate in room Y21 on the second floor, next to R22. Sector Y11."
+  },
+  "Sewage Conduit": {
+   "text": "Sink the water level. Room B1 in the basement. The switch to sink the water is on the left, the extraction on the right side of the room. The water takes ~80 seconds to sink."
+  },
+  "Ventilation Shaft": {
+   "text": "No backpack equipped. In the basement, corridor between the rooms G1 and G8, next to G7."
+  }
+ },
+ "shoreline": {
+  "Admin Basement": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Climber's Trail": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Red Rebel ice pick Paracord No armor vest equipped"
+  },
+  "East Wing Gym Entrance": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Lighthouse": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Mountain Bunker": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Note with code word Heartbeat Note with code word Heartbeat"
+  },
+  "Path to Lighthouse": {
+   "factions": [
+    "pmc"
+   ],
+   "text": ""
+  },
+  "Pier Boat": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Green flare = Open"
+  },
+  "Railway Bridge": {
+   "factions": [
+    "pmc"
+   ],
+   "text": ""
+  },
+  "Road to Customs": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": ""
+  },
+  "Road to North V-Ex": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Euros per player Maximum of 4 players There are border snipers beyond the vehicle."
+  },
+  "Ruined Road": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Smugglers' Path (Co-op)": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Scav + PMC"
+  },
+  "Tunnel": {
+   "factions": [
+    "pmc"
+   ],
+   "text": ""
+  }
+ },
+ "factory": {
+  "Camera Bunker Door": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Cellars": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Factory emergency exit key Used to open the door to the extraction"
+  },
+  "Courtyard Gate": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Can also be accessed from the 2nd floor locker room."
+  },
+  "Gate 0": {
+   "factions": [
+    "pmc"
+   ],
+   "text": ""
+  },
+  "Gate 3": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": ""
+  },
+  "Med Tent Gate": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Factory emergency exit key Used to open the door to the extraction"
+  },
+  "Office Window": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Smugglers' Passage": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Note with code word Ark Note with code word Ark"
+  }
+ },
+ "interchange": {
+  "Emercom Checkpoint": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": ""
+  },
+  "Path to River (Flare)": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Shoot a green flare into the sky while inside the signal flare area. If the flare doesn't reach a certain height, the extraction won't open. Flares: Handheld RSP-30 green flare Signal pistol fired 26x75mm green flare Only one person amongst a lobby-made group needs to shoot a flare to open the extraction for all members of the group. Upon entering the signal flare area, a notification will pop up in the bottom right corner of the screen: If the flare was fired correctly, a new notification pops up: Signal flare area and extract zone map"
+  },
+  "Power Station V-Ex": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Euros per player Maximum of 4 players There are border snipers beyond the vehicle."
+  },
+  "Railway Exfil": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": ""
+  },
+  "Saferoom Exfil": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "1.Turn on power at the power station 2.Flush urinal in the \"Burger Spot\" restaurant 3.Swipe Object #11SR keycard at revealed keycard panel 4.Lock the extraction door from inside with the button next to it A lever to open the Object-14 container can be found inside the extraction."
+  },
+  "Scav Camp (Co-Op)": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Scav + PMC"
+  }
+ },
+ "icebreaker": {
+  "Helicopter": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Shoot a green flare into the sky while inside the signal flare area. If the flare doesn't reach a certain height, the helicopter won't come. Flares: Handheld RSP-30 green flare Signal pistol fired 26x75mm green flare Euros per player Upon entering the signal flare area, a notification will pop up in the bottom right corner of the screen: The helicopter will arrive after a short period of time."
+  }
+ },
+ "woods": {
+  "Boat": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Bridge V-Ex": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Euros per player Maximum of 4 players There are border snipers beyond the vehicle."
+  },
+  "Dead Man's Place": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Eastern Rocks": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Friendship Bridge (Co-Op)": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Scav + PMC On the right side."
+  },
+  "Mountain Stash": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Northern UN Roadblock": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "There are border snipers beyond the gate."
+  },
+  "Old Railway Depot": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Outskirts": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": ""
+  },
+  "Power Line Passage (Flare)": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Shoot a green flare into the sky while inside the signal flare area. If the flare doesn't reach a certain height, the extraction won't open. Flares: Handheld RSP-30 green flare Signal pistol fired 26x75mm green flare Only one person amongst a lobby-made group needs to shoot a flare to open the extraction for all members of the group. Upon entering the signal flare area, a notification will pop up in the bottom right corner of the screen: If the flare was fired correctly, a new notification pops up: Signal flare area and extract zone map"
+  },
+  "Railway Bridge to Tarkov": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Minefield map (Woods) Minefield map (Woods)"
+  },
+  "RUAF Gate": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Green flare = Open"
+  },
+  "RUAF Roadblock": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Scav Bunker": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Scav House": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "UN Roadblock": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "There are border snipers beyond the shipping containers."
+  },
+  "ZB-014": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Green flares = Open ZB-014 key"
+  },
+  "ZB-016": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Green flares = Open"
+  }
+ },
+ "lighthouse": {
+  "Armored Train": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Arrives between 20 and 15 minutes left in the raid. Honks twice on arrival. Stays for 7 min. Honks once 1 min before departure. Honks twice on closing doors."
+  },
+  "Hideout Under the Landing Stage": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Industrial Zone Gates": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Mountain Pass": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Red Rebel ice pick Paracord No armor vest equipped"
+  },
+  "Northern Checkpoint": {
+   "factions": [
+    "pmc"
+   ],
+   "text": ""
+  },
+  "Passage by the Lake": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Minefield map (Lighthouse) Minefield map (Lighthouse) Item handover location"
+  },
+  "Path to Shoreline": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": ""
+  },
+  "Road to Military Base V-Ex": {
+   "factions": [
+    "pmc"
+   ],
+   "text": "Euros per player Maximum of 5 players There are border snipers beyond the vehicle."
+  },
+  "Scav Hideout at the Grotto": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  },
+  "Side Tunnel (Co-Op)": {
+   "factions": [
+    "pmc",
+    "scav"
+   ],
+   "text": "Scav + PMC The extraction zone is inside a room to the left after entering the tunnel."
+  },
+  "Southern Road": {
+   "factions": [
+    "pmc"
+   ],
+   "text": ""
+  },
+  "Southern Road Landslide": {
+   "factions": [
+    "scav"
+   ],
+   "text": ""
+  }
+ }
+}

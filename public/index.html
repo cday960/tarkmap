@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarkmap</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <label>Map <select id="map-select"></select></label>
+    <label id="style-label">Style
+      <select id="style-select">
+        <option value="svg">Drawn</option>
+        <option value="tile">Satellite</option>
+      </select>
+    </label>
+    <label id="floor-label">Floor <select id="floor-select"></select></label>
+    <label><input type="checkbox" id="follow"> Follow me</label>
+    <output id="readout"></output>
+    <button type="button" id="updates-open">Updates</button>
+  </header>
+  <p id="notice" role="status">Loading map data. The first time takes a few seconds…</p>
+  <main>
+    <div id="map"></div>
+    <aside id="panel" hidden>
+      <fieldset>
+        <legend>Extracts</legend>
+        <label><input type="checkbox" id="show-pmc"><i class="key extract pmc"></i> PMC</label>
+        <label><input type="checkbox" id="show-scav"><i class="key extract scav"></i> Scav</label>
+        <small>A dashed pin with “?” isn't on the wiki, so check it in game first.</small>
+        <ul id="unplaced"></ul>
+      </fieldset>
+      <fieldset id="loot">
+        <legend>Loot</legend>
+        <div id="loot-filters"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Quests</legend>
+        <label>Show
+          <select id="quest-scope">
+            <option value="all">All quests</option>
+            <option value="starting">Starting quests</option>
+          </select>
+        </label>
+        <label>Playing as
+          <select id="faction">
+            <option value="USEC">USEC</option>
+            <option value="BEAR">BEAR</option>
+          </select>
+        </label>
+        <input type="search" id="quest-search" placeholder="Find a quest" aria-label="Find a quest">
+        <div class="buttons">
+          <button type="button" id="quests-all">Tick all</button>
+          <button type="button" id="quests-none">Untick all</button>
+        </div>
+      </fieldset>
+      <p id="no-quests" hidden></p>
+      <div id="quest-list"></div>
+    </aside>
+  </main>
+  <dialog id="updates" aria-labelledby="updates-title">
+    <header>
+      <h1 id="updates-title">Data updates</h1>
+      <button type="button" id="updates-close">Close</button>
+    </header>
+    <p id="updates-status" role="status"></p>
+    <button type="button" id="updates-check">Check now</button>
+    <ul id="updates-warnings"></ul>
+    <div id="updates-history"></div>
+  </dialog>
+  <script src="/leaflet.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

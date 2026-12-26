@@ -1,0 +1,34 @@
+# Dependencies and builds
+node_modules/
+dist/
+out/
+
+# Downloaded game data, rebuilt every time the app starts
+data/
+
+# Personal: AI notes, editor settings, local config, logs
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.vscode/
+.idea/
+.env
+.env.*
+*.local
+*.log
+*.tmp
+
+# Keys and certificates, such as for signing a desktop build
+*.pem
+*.pfx
+*.p12
+*.key
+
+# Game screenshots
+*.png
+Screenshots/
+
+# Windows and macOS
+Thumbs.db
+Desktop.ini
+.DS_Store
