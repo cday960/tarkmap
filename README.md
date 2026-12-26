@@ -34,6 +34,18 @@ If your screenshots are somewhere unusual, run `node server.js "D:\path\to\Scree
 - `data/` holds the downloaded data. It's created on first start, so don't edit it
 - `tools/update-data.js` runs an update: `sources.js` downloads, `build-markers.js` converts, `compare.js` checks and lists changes
 
-## Credits
+## License and credits
 
-Extract requirements were checked against the [Escape from Tarkov Wiki](https://escapefromtarkov.fandom.com/). Map, extract and quest data and images come from [tarkov.dev](https://github.com/the-hideout/tarkov-dev). The drawn maps are CC BY-NC-SA 4.0, and [their licence](https://github.com/the-hideout/tarkov-dev-svg-maps) forbids commercial use and use in cheats such as radars or overlays.
+The code is under the [MIT License](LICENSE). That doesn't cover the material below, which belongs to others and has its own terms:
+
+| What | From | Terms |
+|---|---|---|
+| Drawn maps, loaded from tarkov.dev | [tarkov-dev-svg-maps](https://github.com/the-hideout/tarkov-dev-svg-maps) and the author credited on each map | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). No use in cheats, including in-game radars and overlays |
+| Satellite maps, loaded from tarkov.dev | [tarkov.dev](https://tarkov.dev) | No licence found |
+| Map scales, extract, quest and loot data, downloaded when the app starts | [tarkov.dev](https://github.com/the-hideout/tarkov-dev) and its [API](https://tarkov.dev/api) | Website code is MIT |
+| Extract requirements, including the copy in `tools/reviewed-wiki.json` | [Escape from Tarkov Wiki](https://escapefromtarkov.fandom.com/) contributors | [CC BY-NC-SA](https://www.fandom.com/licensing), shortened and reformatted |
+| Map display | [Leaflet](https://leafletjs.com), installed by npm | BSD 2-Clause |
+
+Because of the maps and wiki text, Tarkmap as a whole can't be used commercially.
+
+Tarkmap is an unofficial fan project, not affiliated with or endorsed by Battlestate Games. Escape from Tarkov and its content belong to Battlestate Games.
