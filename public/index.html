@@ -22,7 +22,10 @@
     <output id="readout"></output>
     <button type="button" id="updates-open">Updates</button>
   </header>
-  <p id="notice" role="status">Loading map data. The first time takes a few seconds…</p>
+  <div id="notice-bar">
+    <p id="notice" role="status">Loading map data. The first time takes a few seconds…</p>
+    <button type="button" id="choose-folder" hidden>Choose folder</button>
+  </div>
   <main>
     <div id="map"></div>
     <aside id="panel" hidden>

@@ -1,16 +1,53 @@
 {
   "name": "tarkmap",
+  "productName": "Tarkmap",
   "version": "0.1.0",
+  "description": "Map and quest log for Escape from Tarkov",
+  "author": "Cameron Day",
   "private": true,
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "main": "desktop/main.js",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
-    "start": "node server.js",
+    "start": "electron .",
+    "web": "node server.js",
     "test": "node --test",
-    "update-data": "node tools/update-data.js"
+    "update-data": "node tools/update-data.js",
+    "dist": "electron-builder --win"
   },
   "dependencies": {
     "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.cday960.tarkmap",
+    "directories": {
+      "output": "dist",
+      "buildResources": "desktop"
+    },
+    "files": [
+      "desktop/main.js",
+      "public/**",
+      "tools/**",
+      "server.js",
+      "position.js",
+      "package.json",
+      "LICENSE"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "desktop/icon.png"
+    },
+    "nsis": {
+      "artifactName": "Tarkmap-Setup-${version}.${ext}"
+    },
+    "npmRebuild": false,
+    "publish": null
   }
 }

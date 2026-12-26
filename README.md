@@ -18,14 +18,14 @@ Tarkmap only reads the names of your screenshot files, because Tarkov puts your 
 
 ## Getting started
 
-You need Windows, [Node.js](https://nodejs.org) 22 or newer, and an internet connection.
+You need Windows, [Node.js](https://nodejs.org) 22.12 or newer, and an internet connection.
 
 1. Download or clone this repo.
-2. Double-click `start.bat`. It opens in your browser.
+2. Double-click `start.bat`. The first start takes a minute while it installs what it needs.
 3. Pick the map you're about to play.
 4. Take a screenshot in raid with the game's own screenshot key.
 
-If your screenshots aren't in `Documents\Escape from Tarkov\Screenshots`, run `node server.js "D:\path\to\Screenshots"` instead.
+It opens on your second monitor if you have one, and remembers where you move it. If it can't find your screenshots folder, it shows a button to choose it.
 
 ## Good to know
 
@@ -36,10 +36,17 @@ If your screenshots aren't in `Documents\Escape from Tarkov\Screenshots`, run `n
 
 ## Development
 
-`npm start` runs the app, `npm test` runs the tests, and `npm run update-data` refreshes the data by hand.
+| Command | What it does |
+|---|---|
+| `npm start` | Runs the app |
+| `npm run web` | Runs it in a browser instead, at http://localhost:5173 |
+| `npm test` | Runs the tests |
+| `npm run dist` | Builds a Windows installer in `dist/` |
+| `npm run update-data` | Refreshes the data by hand |
 
 | Path | What it does |
 |---|---|
+| `desktop/` | The Electron window |
 | `server.js` | Watches the screenshots folder and serves the page |
 | `position.js` | Reads the position from a screenshot's name |
 | `public/` | The page: map, pins, side panel and Updates window |

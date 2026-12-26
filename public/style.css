@@ -8,7 +8,8 @@ select { font: inherit; color: var(--text); background: var(--bg); border: 1px s
 select:focus-visible, input:focus-visible { outline: 2px solid var(--me); outline-offset: 1px; }
 input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--me); }
 #readout { margin-left: auto; font-variant-numeric: tabular-nums; }
-#notice { margin: 0; padding: 8px 14px; background: #5c3a12; color: #ffe9c9; }
+#notice-bar { display: flex; align-items: center; gap: 14px; padding: 0 14px; background: #5c3a12; color: #ffe9c9; }
+#notice { margin: 0; padding: 8px 0; }
 main { flex: 1; min-height: 0; display: flex; }
 #map { flex: 1; min-width: 0; background: var(--bg); }
 

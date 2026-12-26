@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { after, before, test } from 'node:test';
+import { startServer } from '../server.js';
+
+const NAME = '2026-01-01[12-00]_1.00, 2.00, 3.00_0.00000, 0.00000, 0.00000, 1.00000_12.00 (0).png';
+const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'tarkmap-'));
+const chosen = temp();
+let updates = 0;
+let server;
+let url;
+
+before(async () => {
+  server = await startServer({
+    folders: [path.join(chosen, 'missing')],
+    key: 'secret',
+    chooseFolder: async () => chosen,
+    update: async () => {
+      updates++;
+      return { changes: [], warnings: [] };
+    },
+  });
+  url = `http://127.0.0.1:${server.port}`;
+});
+after(() => server.close());
+
+const post = (pathname, headers) => fetch(url + pathname, { method: 'POST', headers });
+
+/** Reads events until one matches. */
+async function waitFor(event, matches) {
+  const { body } = await fetch(`${url}/events`, { signal: AbortSignal.timeout(5000) });
+  let text = '';
+  for await (const chunk of body) {
+    text += Buffer.from(chunk);
+    for (const [, name, data] of text.matchAll(/event: (\w+)\ndata: (.*)\n\n/g)) {
+      if (name === event && matches(JSON.parse(data))) return JSON.parse(data);
+    }
+  }
+}
+
+test('only accepts actions from its own page', async () => {
+  assert.equal(updates, 1); // the check on startup
+  assert.equal((await post('/update', { origin: 'https://example.com', 'x-tarkmap-key': 'wrong' })).status, 403);
+  assert.equal(updates, 1);
+  assert.equal((await post('/update', { 'x-tarkmap-key': 'secret' })).status, 202);
+  assert.equal((await post('/update', { origin: url })).status, 202);
+  assert.equal(updates, 3);
+});
+
+test('watches a folder picked by the player and reports new screenshots', async () => {
+  assert.equal((await waitFor('status', () => true)).watching, false);
+  await post('/choose-folder', { origin: url });
+  await waitFor('status', (s) => s.watching && s.folder === chosen);
+  fs.writeFileSync(path.join(chosen, NAME), '');
+  const { x, y, z, yaw } = await waitFor('position', () => true);
+  assert.deepEqual({ x, y, z, yaw }, { x: 1, y: 2, z: 3, yaw: 0 });
+});

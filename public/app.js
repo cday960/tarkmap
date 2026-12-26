@@ -221,11 +221,12 @@ let mapError = '';
 
 function updateNotice() {
   let text = mapError;
-  if (!connected) text = 'Lost connection to the app. Run start.bat again.';
+  if (!connected) text = 'Lost connection to the app. Close it and start it again.';
   else if (folderStatus && !folderStatus.watching) text = `Screenshots folder not found: ${folderStatus.folder}`;
   else if (position && !onThisMap()) text = `Your last screenshot isn't on ${info.name}. Pick the map you're playing.`;
   $('notice').textContent = text;
   $('notice').hidden = !text;
+  $('choose-folder').hidden = !(connected && folderStatus?.canChoose && !folderStatus.watching);
 }
 
 const markers = createMarkers({ toLatLng, detectFloor, load, save });
@@ -304,6 +305,8 @@ $('follow').addEventListener('change', (e) => {
   save('follow', e.target.checked);
   if (e.target.checked) drawPlayer();
 });
+
+$('choose-folder').addEventListener('click', () => fetch('/choose-folder', { method: 'POST' }));
 
 showMap($('map-select').value);
 new ResizeObserver(() => map.invalidateSize()).observe($('map'));

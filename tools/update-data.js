@@ -20,12 +20,13 @@ function write(file, data, indent) {
   fs.renameSync(`${file}.tmp`, file);
 }
 
-export const dataFiles = (root = ROOT) => ({
-  maps: path.join(root, 'data', 'maps.json'),
-  markers: path.join(root, 'data', 'markers.json'),
-  updates: path.join(root, 'data', 'updates.json'),
-  wiki: path.join(root, 'data', 'wiki-cache.json'),
-  learnedNames: path.join(root, 'data', 'extract-names.json'),
+/** `dataDir` must be writable. The files in tools/ ship with the app. */
+export const dataFiles = (root = ROOT, dataDir = path.join(root, 'data')) => ({
+  maps: path.join(dataDir, 'maps.json'),
+  markers: path.join(dataDir, 'markers.json'),
+  updates: path.join(dataDir, 'updates.json'),
+  wiki: path.join(dataDir, 'wiki-cache.json'),
+  learnedNames: path.join(dataDir, 'extract-names.json'),
   reviewed: path.join(root, 'tools', 'reviewed-wiki.json'),
   names: path.join(root, 'tools', 'extract-names.json'),
 });
