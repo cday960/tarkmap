@@ -10,6 +10,8 @@ const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'tarkmap-'));
 const chosen = temp();
 const usual = temp();
 const saved = [];
+let pinned = false;
+let pinOptions = {};
 let updates = 0;
 let server;
 let url;
@@ -21,6 +23,11 @@ before(async () => {
     key: 'secret',
     chooseFolder: async () => chosen,
     saveFolder: (folder) => saved.push(folder),
+    windowControls: {
+      state: () => ({ pinned, pinOptions }),
+      togglePin: () => (pinned = !pinned),
+      setPinOptions: (options) => (pinOptions = options),
+    },
     update: async () => {
       updates++;
       return { changes: [], warnings: [] };
@@ -62,6 +69,17 @@ test('watches a folder picked by the player and reports new screenshots', async 
   fs.writeFileSync(path.join(chosen, NAME), '');
   const { x, y, z, yaw } = await waitFor('position', () => true);
   assert.deepEqual({ x, y, z, yaw }, { x: 1, y: 2, z: 3, yaw: 0 });
+});
+
+test('pins and unpins the window', async () => {
+  assert.equal((await post('/toggle-pin', { origin: 'https://example.com' })).status, 403);
+  assert.equal(pinned, false);
+  await post('/toggle-pin', { origin: url });
+  await waitFor('status', (s) => s.canPin && s.pinned);
+  await post('/toggle-pin', { origin: url });
+  await waitFor('status', (s) => !s.pinned);
+  await post('/pin-options?opacity=60&mapCredit=false', { origin: url });
+  await waitFor('status', (s) => s.pinOptions.opacity === '60' && s.pinOptions.mapCredit === 'false');
 });
 
 test('goes back to the usual folder', async () => {

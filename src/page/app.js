@@ -34,6 +34,26 @@ let connected = true;
 const load = (key, fallback) => localStorage.getItem(key) ?? fallback;
 const save = (key, value) => localStorage.setItem(key, value);
 
+// The desktop app has no title bar of its own, so the page draws one.
+document.documentElement.classList.toggle('desktop', location.protocol === 'tarkmap:');
+
+/* ---------- Compact view ---------- */
+
+// Hides the top bar, side panel and zoom buttons, leaving the map. Problems still show above it.
+function setCompact(on) {
+  document.body.classList.toggle('compact', on);
+  $('compact').textContent = on ? 'Menu' : 'Hide menu';
+  save('compact', on);
+}
+setCompact(load('compact', 'false') === 'true');
+$('compact').addEventListener('click', () => setCompact(!document.body.classList.contains('compact')));
+
+// Pinning shrinks the window into a corner, so the menus make way. Unpinning brings them back.
+$('pin').addEventListener('click', () => {
+  setCompact(!folderStatus.pinned);
+  fetch('/toggle-pin', { method: 'POST' });
+});
+
 /* ---------- Coordinates ---------- */
 
 // Leaflet positions are [lat, lng]; the game's ground plane is x/z.
@@ -339,6 +359,8 @@ events.addEventListener('error', () => {
 events.addEventListener('status', (e) => {
   folderStatus = JSON.parse(e.data);
   settings.onStatus(folderStatus);
+  $('pin').hidden = !folderStatus.canPin;
+  $('pin').textContent = folderStatus.pinned ? 'Unpin' : 'Pin on top';
   updateNotice();
 });
 events.addEventListener('update', (e) => updates.onStatus(JSON.parse(e.data)));

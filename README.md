@@ -1,6 +1,6 @@
 # Tarkmap
 
-A map and quest log for Escape from Tarkov. Take a screenshot in raid and it shows where you are, on your second monitor.
+A map and quest log for Escape from Tarkov. Take a screenshot in raid and it shows where you are, on your second monitor or in a small window pinned on top.
 
 ![Tarkmap showing the player's position on Customs, with extracts, quests and safes](assets/screenshot.png)
 
@@ -14,7 +14,7 @@ Early version, feedback welcome.
 - Safes, locked doors with the key they need, hidden stashes and other loot containers
 - Downloads the latest data on startup and lists what changed
 
-Tarkmap only reads the names of your screenshot files, because Tarkov puts your coordinates in them. It doesn't open the images, touch the game, or draw over it.
+Tarkmap only reads the names of your screenshot files, because Tarkov puts your coordinates in them. It doesn't open the images, read the game's memory, or change its files.
 
 ## Getting started
 
@@ -40,6 +40,8 @@ Install [Node.js](https://nodejs.org) 22.12 or newer, download or clone this rep
 - A dashed extract with a "?" isn't on the wiki, so check your in-game list before relying on it.
 - Untick a quest or trader to hide its pins. Click a quest's name to highlight them.
 - The arrow button under + and - zooms in on you.
+- **Hide menu** at the bottom left leaves just the map. Zoom with the scroll wheel.
+- With one monitor, run Tarkov in borderless mode and press **Pin on top**. Tarkmap shrinks into a corner and stays above the game. Drag it wherever you like; it remembers its place. The faint slider at its top right changes how see-through it is, and **Settings** has which buttons it shows.
 
 ## Development
 

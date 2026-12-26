@@ -40,15 +40,33 @@ function saveSettings(change) {
 
 let window = null;
 
+const pinOptions = () => ({ opacity: 85, zoomButtons: false, mapCredit: true, windowButtons: true, ...settings.pinOptions });
+
+function setPinOptions({ opacity, zoomButtons, mapCredit, windowButtons }) {
+  saveSettings({
+    pinOptions: {
+      opacity: Math.min(100, Math.max(30, Number(opacity) || 85)),
+      zoomButtons: zoomButtons === 'true',
+      mapCredit: mapCredit === 'true',
+      windowButtons: windowButtons === 'true',
+    },
+  });
+  applyOpacity();
+}
+
+const applyOpacity = () => window.setOpacity(settings.pinned ? pinOptions().opacity / 100 : 1);
+
+const isOnScreen = (bounds) =>
+  screen.getAllDisplays().some(
+    ({ workArea: a }) =>
+      bounds.x < a.x + a.width - 100 && bounds.x + bounds.width > a.x + 100 && bounds.y >= a.y - 20 && bounds.y < a.y + a.height - 100,
+  );
+
 /** Where it was last time if that screen is still there, otherwise the second monitor if there is one. */
-function startingBounds() {
-  const displays = screen.getAllDisplays();
-  const { bounds } = settings;
-  const visible = ({ workArea: a }) =>
-    bounds.x < a.x + a.width - 100 && bounds.x + bounds.width > a.x + 100 && bounds.y >= a.y - 20 && bounds.y < a.y + a.height - 100;
-  if (bounds && displays.some(visible)) return bounds;
+function normalBounds() {
+  if (settings.bounds && isOnScreen(settings.bounds)) return settings.bounds;
   const primary = screen.getPrimaryDisplay();
-  const { workArea } = displays.find((d) => d.id !== primary.id) ?? primary;
+  const { workArea } = screen.getAllDisplays().find((d) => d.id !== primary.id) ?? primary;
   const width = Math.min(1440, workArea.width);
   const height = Math.min(900, workArea.height);
   return {
@@ -58,6 +76,40 @@ function startingBounds() {
     y: Math.round(workArea.y + (workArea.height - height) / 2),
   };
 }
+
+/** The pinned window has its own place: at first, the top right of the main screen, where the game usually is. */
+function pinnedBounds() {
+  if (settings.pinnedBounds && isOnScreen(settings.pinnedBounds)) return settings.pinnedBounds;
+  const { workArea } = screen.getPrimaryDisplay();
+  const [width, height] = [400, 320];
+  return { width, height, x: workArea.x + workArea.width - width - 20, y: workArea.y + 20 };
+}
+
+function savePlace() {
+  const bounds = window.getNormalBounds();
+  saveSettings(settings.pinned ? { pinnedBounds: bounds } : { bounds, maximized: window.isMaximized() });
+}
+
+/** Stays above other windows, including a borderless game. It's still an ordinary window and draws nothing outside itself. */
+function togglePin() {
+  savePlace();
+  saveSettings({ pinned: !settings.pinned });
+  if (window.isMaximized()) window.unmaximize();
+  window.setMaximizable(!settings.pinned);
+  applyOpacity();
+  window.setAlwaysOnTop(settings.pinned, 'screen-saver');
+  window.setBounds(settings.pinned ? pinnedBounds() : normalBounds());
+  if (!settings.pinned && settings.maximized) window.maximize();
+}
+
+const windowControls = {
+  state: () => ({ pinned: Boolean(settings.pinned), pinOptions: pinOptions() }),
+  togglePin,
+  setPinOptions,
+  minimize: () => window.minimize(),
+  maximize: () => (window.isMaximized() ? window.unmaximize() : window.maximize()),
+  close: () => window.close(),
+};
 
 async function chooseFolder(current) {
   const { filePaths } = await dialog.showOpenDialog(window, {
@@ -70,16 +122,20 @@ async function chooseFolder(current) {
 
 function openWindow() {
   window = new BrowserWindow({
-    ...startingBounds(),
-    minWidth: 600,
-    minHeight: 400,
+    ...(settings.pinned ? pinnedBounds() : normalBounds()),
+    minWidth: 320,
+    minHeight: 240,
     show: false,
+    titleBarStyle: 'hidden', // the page draws its own, which can shrink and lose its buttons when pinned
+    maximizable: !settings.pinned,
     backgroundColor: '#14171a',
     webPreferences: { backgroundThrottling: false }, // keep up to date while the game has focus
   });
-  if (settings.maximized) window.maximize();
+  if (settings.pinned) window.setAlwaysOnTop(true, 'screen-saver');
+  else if (settings.maximized) window.maximize();
   window.once('ready-to-show', () => window.show());
-  window.on('close', () => saveSettings({ bounds: window.getNormalBounds(), maximized: window.isMaximized() }));
+  applyOpacity();
+  window.on('close', savePlace);
 
   // Links such as the map credits open in the normal browser.
   const openOutside = (url) => {
@@ -107,10 +163,11 @@ async function start() {
     key,
     chooseFolder,
     saveFolder: (folder) => saveSettings({ folder }),
+    windowControls,
   });
   protocol.handle('tarkmap', (request) => {
-    const { pathname } = new URL(request.url);
-    return net.fetch(`http://127.0.0.1:${server.port}${pathname}`, {
+    const { pathname, search } = new URL(request.url);
+    return net.fetch(`http://127.0.0.1:${server.port}${pathname}${search}`, {
       method: request.method,
       headers: { 'x-tarkmap-key': key },
       signal: request.signal,

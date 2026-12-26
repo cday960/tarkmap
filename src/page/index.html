@@ -9,6 +9,14 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <div id="title-bar">
+    <span>Tarkmap</span>
+    <div id="window-buttons">
+      <button type="button" id="window-minimize" title="Minimize" aria-label="Minimize"><svg viewBox="0 0 10 10"><path d="M0 5.5h10"/></svg></button>
+      <button type="button" id="window-maximize" title="Maximize" aria-label="Maximize"><svg viewBox="0 0 10 10"><path d="M.5.5h9v9h-9z"/></svg></button>
+      <button type="button" id="window-close" title="Close" aria-label="Close"><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0 0 10"/></svg></button>
+    </div>
+  </div>
   <header>
     <label>Map <select id="map-select"></select></label>
     <label id="style-label">Style
@@ -28,7 +36,14 @@
     <button type="button" id="choose-folder" hidden>Choose folder</button>
   </div>
   <main>
-    <div id="map"></div>
+    <div id="map-area">
+      <div id="map"></div>
+      <input type="range" id="quick-opacity" min="30" max="100" step="5" title="Opacity" aria-label="Opacity">
+      <div id="map-buttons">
+        <button type="button" id="compact"></button>
+        <button type="button" id="pin" hidden></button>
+      </div>
+    </div>
     <aside id="panel" hidden>
       <fieldset>
         <legend>Extracts</legend>
@@ -87,7 +102,18 @@
       <button type="button" id="settings-choose">Change folder</button>
       <button type="button" id="settings-default">Use the default</button>
     </div>
-    <footer id="settings-version"></footer>
+    <form id="pin-options" hidden>
+      <h2>When pinned on top</h2>
+      <label>Opacity <input type="range" name="opacity" min="30" max="100" step="5"> <output id="pin-opacity"></output></label>
+      <label><input type="checkbox" name="zoomButtons"> Show the zoom and refocus buttons</label>
+      <label><input type="checkbox" name="mapCredit"> Show the map credit</label>
+      <label><input type="checkbox" name="windowButtons"> Show the minimize and close buttons</label>
+    </form>
+    <footer>
+      <span id="settings-version"></span>
+      Maps: <a href="https://github.com/the-hideout/tarkov-dev-svg-maps">tarkov.dev and its map authors</a>
+      (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>).
+    </footer>
   </dialog>
   <script src="/leaflet.js"></script>
   <script type="module" src="/app.js"></script>

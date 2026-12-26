@@ -29,6 +29,7 @@ const CSP = [
  * Resolves to { port, close }. Port 0 picks a free one.
  * `folders` are the usual places, tried in order. `savedFolder` is the player's own choice and replaces them.
  * `chooseFolder(current)` asks the player for one and returns its path or null.
+ * `windowControls` is how the page works its window: `state()` returns { pinned, pinOptions }, and the rest are actions.
  * `saveFolder` stores the choice, or null for going back to the usual places.
  * Requests carrying `key` as x-tarkmap-key are trusted; it's how the desktop app forwards its page's requests.
  */
@@ -40,6 +41,7 @@ export function startServer({
   key = null,
   chooseFolder = null,
   saveFolder = () => {},
+  windowControls = null,
   update = () => updateData({ files: data }),
 } = {}) {
   // Only these can be requested: URL path to file.
@@ -61,6 +63,8 @@ export function startServer({
     custom: Boolean(savedFolder),
     screenshots: 0, // how many were there when watching started
     canChoose: Boolean(chooseFolder),
+    canPin: Boolean(windowControls),
+    ...windowControls?.state(),
     version,
   };
   let lastPosition = null;
@@ -75,11 +79,18 @@ export function startServer({
 
   function setStatus(change) {
     const next = { ...status, ...change };
-    if (['watching', 'folder', 'custom'].every((name) => next[name] === status[name])) return;
+    if (JSON.stringify(next) === JSON.stringify(status)) return;
+    const moved = next.watching !== status.watching || next.folder !== status.folder;
     status = next;
-    console.log(next.watching ? `Watching ${next.folder}` : `Waiting for ${next.folder}`);
+    if (moved) console.log(next.watching ? `Watching ${next.folder}` : `Waiting for ${next.folder}`);
     broadcast('status', status);
   }
+
+  /** Runs one of the window's controls, then tells the page what changed. */
+  const control = (name) => (params) => {
+    windowControls[name](params);
+    setStatus(windowControls.state());
+  };
 
   let watcher = null;
 
@@ -157,7 +168,7 @@ export function startServer({
   }
 
   const server = http.createServer(async (req, res) => {
-    const { pathname } = new URL(req.url, 'http://localhost');
+    const { pathname, searchParams } = new URL(req.url, 'http://localhost');
 
     if (pathname === '/events') {
       res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' });
@@ -172,11 +183,18 @@ export function startServer({
     const action = {
       '/update': runUpdate,
       ...(chooseFolder && { '/choose-folder': changeFolder, '/default-folder': () => useFolder(null) }),
+      ...(windowControls && {
+        '/toggle-pin': control('togglePin'),
+        '/pin-options': control('setPinOptions'),
+        '/minimize': control('minimize'),
+        '/maximize': control('maximize'),
+        '/close': control('close'),
+      }),
     }[pathname];
     if (action) {
       // Stops other websites from triggering these through your browser.
       const allowed = req.method === 'POST' && isOwnPage(req.headers);
-      if (allowed) action();
+      if (allowed) action(Object.fromEntries(searchParams));
       res.writeHead(allowed ? 202 : 403).end();
       return;
     }
